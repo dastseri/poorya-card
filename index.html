@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Poorya Rahmati — Tibox</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#E8EDF3; --bg2:#DDE6F0;
+    --surface:#FFFFFF; --surface2:#F2F5F9;
+    --ink:#0B1D3A; --ink2:#475569; --ink3:#7A8699;
+    --line:#DCE3EC;
+    --navy:#0B1D3A; --navy2:#12294D;
+    --teal:#00BFA6; --teal-dark:#009E87; --cyan:#38BDF8;
+    --accent:#00BFA6;
+    --btn-ink:#FFFFFF;
+    --shadow:0 20px 50px rgba(11,29,58,.16), 0 4px 14px rgba(11,29,58,.08);
+    --radius:28px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#060B16; --bg2:#0A1426;
+      --surface:#0E1B31; --surface2:#13233F;
+      --ink:#F1F5F9; --ink2:#A8B6C8; --ink3:#7C8AA0;
+      --line:#223453;
+      --shadow:0 20px 50px rgba(0,0,0,.45);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);
+    color:var(--ink); font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+    padding:20px 16px calc(28px + env(safe-area-inset-bottom,0px));
+    -webkit-font-smoothing:antialiased;
+  }
+  button,[role="button"],a.btn,input,textarea{ min-height:48px; }
+  .wrap{max-width:520px;margin:0 auto}
+  @media(min-width:760px){ .wrap{max-width:560px} body{padding-top:32px} }
+  .wallet{
+    position:relative; overflow:hidden; border-radius:30px; color:#fff;
+    background:
+      radial-gradient(600px 300px at 110% -10%, rgba(56,189,248,.45), transparent 60%),
+      radial-gradient(500px 260px at -10% 110%, rgba(0,191,166,.38), transparent 55%),
+      linear-gradient(145deg,#0B1D3A 0%,#12294D 55%,#0D2B3E 100%);
+    box-shadow:var(--shadow); padding:22px 22px 20px;
+  }
+  .wallet::after{
+    content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+    background-image:radial-gradient(rgba(255,255,255,.14) 1px, transparent 1px); background-size:22px 22px;
+    mask-image:linear-gradient(180deg,transparent 55%,black);
+  }
+  .wallet-top{display:flex;justify-content:space-between;align-items:flex-start;position:relative;z-index:1}
+  .brand{font-weight:800;letter-spacing:.14em;font-size:13px}
+  .brand span{color:var(--teal)}
+  .brand small{display:block;letter-spacing:.08em;font-weight:600;font-size:9.5px;color:#9FB3CC;margin-top:3px}
+  .chip{
+    display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);
+    padding:7px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap;
+  }
+  .chip i{width:7px;height:7px;border-radius:50%;background:#34D399;display:block;box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+  .person{display:flex;gap:16px;align-items:center;margin-top:22px;position:relative;z-index:1}
+  .avatar{
+    width:84px;height:84px;flex:0 0 84px;border-radius:24px;display:grid;place-items:center;
+    background:linear-gradient(145deg,#00BFA6,#0284C7); font-weight:800;font-size:30px;letter-spacing:.02em;color:white;
+    border:2px solid rgba(255,255,255,.35); box-shadow:0 10px 24px rgba(0,0,0,.25);
+  }
+  .person h1{font-size:28px;line-height:1.05;margin:0;letter-spacing:-.02em}
+  .person h1 span{display:block}
+  .role{margin:7px 0 0;color:#C7D6EA;font-size:14.5px;font-weight:600;line-height:1.35}
+  .role b{color:#fff}
+  .loc{margin-top:10px;display:flex;flex-wrap:wrap;gap:7px;position:relative;z-index:1}
+  .loc span{font-size:12px;font-weight:600;color:#DCE8F5;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.12);padding:6px 9px;border-radius:999px}
+  .wallet-qr-row{margin-top:20px;display:flex;gap:14px;align-items:stretch;position:relative;z-index:1}
+  .mini-qr{background:#fff;border-radius:18px;padding:9px;width:104px;height:104px;flex:0 0 104px;display:grid;place-items:center}
+  .mini-qr img{width:86px;height:86px;display:block}
+  .wallet-qr-row p{margin:0;color:#D6E2F0;font-size:13px;line-height:1.55;align-self:center}
+  .wallet-qr-row p strong{color:#fff;display:block;font-size:14px;margin-bottom:2px}
+  .actions{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+  .qa{
+    background:var(--surface);border:1px solid var(--line);border-radius:20px;text-decoration:none;color:var(--ink);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:13px 4px 11px;
+    font-size:12.5px;font-weight:700;box-shadow:0 4px 14px rgba(11,29,58,.05);
+  }
+  .qa:active{transform:scale(.97)}
+  .qa .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:var(--surface2);color:var(--navy)}
+  @media(prefers-color-scheme:dark){ .qa .ic{color:#7DD3FC} }
+  .qa svg{width:21px;height:21px}
+  .qa.primary{background:var(--navy);color:#fff;border-color:var(--navy)}
+  .qa.primary .ic{background:rgba(255,255,255,.14);color:#fff}
+  .save{
+    margin-top:12px;width:100%;border:0;cursor:pointer;border-radius:20px;padding:16px;
+    background:linear-gradient(135deg,#00BFA6,#0284C7);color:#fff;font:inherit;font-weight:800;font-size:16.5px;
+    display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:0 12px 26px rgba(0,160,150,.28);
+  }
+  .save:active{transform:scale(.99)}
+  .save svg{width:22px;height:22px}
+  .share{
+    margin-top:12px;width:100%;border:1.5px solid var(--navy);cursor:pointer;border-radius:20px;padding:15px;
+    background:var(--surface);color:var(--ink);font:inherit;font-weight:800;font-size:16px;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+  }
+  @media(prefers-color-scheme:dark){ .share{border-color:#E2E8F0} }
+  .share:active{transform:scale(.99)}
+  .share svg{width:21px;height:21px}
+  .save-sub{text-align:center;color:var(--ink2);font-size:12.5px;margin:9px 6px 0;line-height:1.5}
+  section.card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-top:16px;box-shadow:0 6px 20px rgba(11,29,58,.05);
+  }
+  section.card h2{font-size:17px;margin:0 0 4px;letter-spacing:-.01em}
+  section.card .sub{color:var(--ink2);font-size:13.5px;line-height:1.55;margin:0 0 14px}
+  .seg{display:flex;background:var(--surface2);border:1px solid var(--line);border-radius:999px;padding:4px;gap:4px}
+  .seg button{
+    flex:1;border:0;background:transparent;color:var(--ink2);font:inherit;font-weight:700;font-size:13px;
+    border-radius:999px;cursor:pointer;padding:8px 4px;min-height:40px;
+  }
+  .seg button[aria-selected="true"]{background:var(--navy);color:#fff;box-shadow:0 4px 12px rgba(11,29,58,.22)}
+  @media(prefers-color-scheme:dark){ .seg button[aria-selected="true"]{background:#E2E8F0;color:#0B1D3A} }
+  .bigqr{display:grid;place-items:center;padding:18px 0 6px}
+  .bigqr-box{background:#fff;border:1px solid #E2E8F0;border-radius:22px;padding:14px;line-height:0}
+  .bigqr-box img{width:208px;height:208px;display:block;max-width:70vw}
+  .qr-caption{text-align:center;font-size:13px;color:var(--ink2);margin:10px 0 0;line-height:1.5}
+  .qr-caption strong{color:var(--ink)}
+  .rows{display:flex;flex-direction:column}
+  .row{
+    display:flex;align-items:center;gap:13px;text-decoration:none;color:var(--ink);
+    padding:14px 2px;border-bottom:1px solid var(--line);min-height:60px;
+  }
+  .row:last-child{border-bottom:0}
+  .row .ic{width:44px;height:44px;flex:0 0 44px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;color:var(--navy)}
+  @media(prefers-color-scheme:dark){ .row .ic{color:#7DD3FC} }
+  .row svg{width:20px;height:20px}
+  .row .meta{flex:1;min-width:0}
+  .row .label{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--ink3)}
+  .row .value{display:block;font-size:15.5px;font-weight:700;margin-top:2px;word-break:break-word}
+  .row .chev{color:var(--ink3);font-size:20px;line-height:1}
+  .copy{
+    border:1px solid var(--line);background:var(--surface);color:var(--ink2);border-radius:999px;
+    font:inherit;font-size:12px;font-weight:700;padding:7px 11px;cursor:pointer;min-height:36px;white-space:nowrap;
+  }
+  .field{margin-bottom:11px}
+  .field label{display:block;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+  .field input,.field textarea{
+    width:100%;border:1.5px solid var(--line);background:var(--surface2);color:var(--ink);
+    border-radius:14px;padding:12px 13px;font:inherit;font-size:15px;outline:none;
+  }
+  .field input:focus,.field textarea:focus{border-color:var(--teal);background:var(--surface)}
+  .exchange-btn{
+    width:100%;border:1.5px solid var(--navy);background:transparent;color:var(--ink);border-radius:16px;
+    font:inherit;font-weight:800;font-size:15px;cursor:pointer;padding:13px;
+  }
+  @media(prefers-color-scheme:dark){ .exchange-btn{border-color:#E2E8F0} }
+  .fa{font-family:"Vazirmatn",Tahoma,sans-serif}
+  .owner{direction:rtl;text-align:right}
+  .owner h2{font-size:17px}
+  .owner ol{margin:10px 0 0;padding-inline-start:20px;color:var(--ink2);font-size:14.5px;line-height:1.9}
+  .owner ol b{color:var(--ink)}
+  .owner .note{
+    margin-top:14px;background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:13px 14px;
+    font-size:13.5px;line-height:1.85;color:var(--ink2);
+  }
+  .owner .note b{color:var(--ink)}
+  .toast{
+    position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    background:#0B1D3A;color:#fff;padding:12px 18px;border-radius:999px;font-size:14px;font-weight:700;
+    opacity:0;pointer-events:none;transition:.25s;z-index:50;box-shadow:0 12px 30px rgba(0,0,0,.3);max-width:92vw;text-align:center;
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  @media print{ .actions,.save,.share,.seg,.exchange-btn,.toast{display:none!important} body{background:#fff} }
+  @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="wallet" aria-label="Digital business card">
+    <div class="wallet-top">
+      <div class="brand">Ti<span>BOX</span><small>FREIGHT &amp; CARGO TRANSPORT</small></div>
+      <div class="chip"><i></i> DIGITAL CARD</div>
+    </div>
+
+    <div class="person">
+      <div class="avatar" aria-hidden="true">PR</div>
+      <div>
+        <h1>Poorya <span>Rahmati</span></h1>
+        <p class="role"><b>CEO</b><br>Tibox Inc.</p>
+      </div>
+    </div>
+
+    <div class="loc">
+      <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-1px;margin-right:4px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Greater Toronto Area, Canada</span>
+      <span>Registered Building Designer (BCIN)</span>
+    </div>
+
+    <div class="wallet-qr-row">
+      <div class="mini-qr"><img src="assets/qr-contact.png" alt="QR code — scan to save Poorya Rahmati's contact"></div>
+      <p><strong>Scan to save my contact</strong>No app needed — point your phone camera at the code and tap “Add Contact”.</p>
+    </div>
+  </div>
+
+  <nav class="actions" aria-label="Quick actions">
+    <a class="qa primary" href="tel:+16477244006">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+      Call
+    </a>
+    <a class="qa" href="mailto:info@tibox.ca">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+      Email
+    </a>
+    <a class="qa" href="https://tibox.ca" target="_blank" rel="noopener">
+      <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+      Website
+    </a>
+  </nav>
+
+  <button class="save" id="saveBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+    Save to Contacts
+  </button>
+  <p class="save-sub">Downloads a contact file (.vcf) — open it once and Poorya is saved in your phone, with Tibox, phone, email &amp; website.</p>
+
+  <button class="share" id="shareBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/></svg>
+    Send this card
+  </button>
+  <p class="save-sub">Opens your share menu — send this card by WhatsApp, text message or email.</p>
+
+  <section class="card" aria-labelledby="qrTitle">
+    <h2 id="qrTitle">Show this QR code</h2>
+    <p class="sub">In person, just show this screen. The other person scans it with their camera — no app, no typing.</p>
+    <div class="seg" role="tablist" aria-label="QR code type">
+      <button type="button" role="tab" aria-selected="true" data-qr="contact">Contact</button>
+      <button type="button" role="tab" aria-selected="false" data-qr="website">Website</button>
+    </div>
+    <div class="bigqr"><div class="bigqr-box"><img id="bigQrImg" src="assets/qr-contact.png" alt="QR code — scan to save Poorya Rahmati's contact"></div></div>
+    <p class="qr-caption" id="qrCaption"><strong>Contact QR</strong> — scanning it offers to save Poorya’s contact directly.</p>
+  </section>
+
+  <section class="card" aria-labelledby="detailsTitle">
+    <h2 id="detailsTitle">Contact details</h2>
+    <p class="sub">Tap any row to open it.</p>
+    <div class="rows">
+      <a class="row" href="tel:+16477244006">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>
+        <span class="meta"><span class="label">Phone — Tibox</span><span class="value">+1 (647) 724-4006</span></span>
+        <button class="copy" type="button" data-copy="+16477244006">Copy</button><span class="chev">›</span>
+      </a>
+      <a class="row" href="mailto:info@tibox.ca">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></span>
+        <span class="meta"><span class="label">Email</span><span class="value">info@tibox.ca</span></span>
+        <button class="copy" type="button" data-copy="info@tibox.ca">Copy</button><span class="chev">›</span>
+      </a>
+      <a class="row" href="https://tibox.ca" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
+        <span class="meta"><span class="label">Website</span><span class="value">tibox.ca</span></span>
+        <span class="chev">›</span>
+      </a>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="exTitle">
+    <h2 id="exTitle">Exchange contact</h2>
+    <p class="sub">Met Poorya in person? Leave your details here — it opens your email app, addressed to Tibox, ready to send.</p>
+    <form id="exchangeForm">
+      <div class="field"><label for="exName">Your name</label><input id="exName" type="text" autocomplete="name" placeholder="Full name" required></div>
+      <div class="field"><label for="exPhone">Your phone</label><input id="exPhone" type="tel" autocomplete="tel" placeholder="+1 (___) ___-____"></div>
+      <div class="field"><label for="exEmail">Your email</label><input id="exEmail" type="email" autocomplete="email" placeholder="you@company.com"></div>
+      <div class="field"><label for="exNote">Note (optional)</label><textarea id="exNote" rows="2" placeholder="Where we met, what you’d like to discuss…"></textarea></div>
+      <button class="exchange-btn" type="submit">Send my contact to Tibox →</button>
+    </form>
+  </section>
+
+  <section class="card owner fa" lang="fa" aria-label="راهنمای استفاده">
+    <h2>پوریا، چطور از این کارت استفاده کنی؟</h2>
+    <ol>
+      <li><b>حضوری:</b> همین صفحه را باز کن و بخش «Show this QR code» را نشان بده. طرف مقابل با دوربین گوشی اسکن می‌کند و مخاطبت ذخیره می‌شود — نه اپ لازم دارد، نه تایپ کردن.</li>
+      <li><b>آنلاین:</b> لینک همین کارت را در بیو، امضای ایمیل یا واتس‌اپ بفرست. هرکس بازش کند با یک دکمه «Save to Contacts» تو را ذخیره می‌کند. برای فرستادن، دکمهٔ «Send this card» روی خود کارت هم هست.</li>
+      <li><b>روی گوشی خودت:</b> در مرورگر سافاری، از منوی Share گزینهٔ «Add to Home Screen» را بزن تا کارت مثل یک اپ روی صفحهٔ اصلی بنشیند.</li>
+    </ol>
+    <div class="note">
+      <b>دربارهٔ شمارهٔ روی کارت:</b> شمارهٔ روی این کارت <b>شمارهٔ Tibox‏ (+1 (647) 724-4006)</b> است، نه شمارهٔ شخصی پوریا.
+    </div>
+  </section>
+
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  var VCARD = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Tibox Inc.\r\nTITLE:CEO\r\nTEL;TYPE=CELL,VOICE:+16477244006\r\nEMAIL;TYPE=WORK:info@tibox.ca\r\nURL:https://tibox.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:CEO, Tibox Inc. — CEO of Tibox Inc. and a Registered Building Designer (BCIN) who has passed all six Ontario Building Code categories\r\nEND:VCARD'.replace(/\n/g, '\r\n');
+
+  var TARGETS = {
+    contact:  { src: 'assets/qr-contact.png', alt: 'QR code — scan to save Poorya Rahmati\u2019s contact', caption: '<strong>Contact QR</strong> — scanning it offers to save Poorya\u2019s contact directly.' },
+    website:  { src: 'assets/qr-website.png', alt: 'QR code — scan to open tibox.ca', caption: '<strong>Website QR</strong> — scanning it opens tibox.ca.' }
+  };
+
+  function toast(msg){
+    var t = document.getElementById('toast');
+    t.textContent = msg; t.classList.add('show');
+    setTimeout(function(){ t.classList.remove('show'); }, 2600);
+  }
+
+  var segBtns = document.querySelectorAll('[data-qr]');
+  var caption = document.getElementById('qrCaption');
+  var bigImg = document.getElementById('bigQrImg');
+  segBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){
+      segBtns.forEach(function(b){ b.setAttribute('aria-selected','false'); });
+      btn.setAttribute('aria-selected','true');
+      var key = btn.getAttribute('data-qr');
+      bigImg.src = TARGETS[key].src;
+      bigImg.alt = TARGETS[key].alt;
+      caption.innerHTML = TARGETS[key].caption;
+    });
+  });
+
+  function downloadVCard(){
+    var blob = new Blob([VCARD], { type: 'text/vcard;charset=utf-8' });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = url; a.download = 'Poorya-Rahmati-Tibox.vcf';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 1500);
+    toast('Contact file downloaded — open it to save Poorya');
+  }
+  document.getElementById('saveBtn').addEventListener('click', downloadVCard);
+
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    var url = window.location.href;
+    var data = { title: 'Poorya Rahmati — Tibox', text: 'Poorya Rahmati, CEO, Tibox Inc. — my digital card:', url: url };
+    if(navigator.share){
+      navigator.share(data).catch(function(){});
+    } else if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ toast('Card link copied — paste it anywhere to send'); }).catch(function(){ toast(url); });
+    } else { toast(url); }
+  });
+
+  document.querySelectorAll('[data-copy]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault(); e.stopPropagation();
+      var val = btn.getAttribute('data-copy');
+      function done(){ btn.textContent = 'Copied ✓'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1800); toast('Copied: ' + val); }
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(val).then(done).catch(function(){ toast(val); });
+      } else { toast(val); }
+    });
+  });
+
+  document.getElementById('exchangeForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('exName').value.trim();
+    var phone = document.getElementById('exPhone').value.trim();
+    var email = document.getElementById('exEmail').value.trim();
+    var note = document.getElementById('exNote').value.trim();
+    if(!name){ toast('Please add your name first'); return; }
+    var body = 'Hi Poorya,\n\nHere is my contact from your digital card:\n\nName: ' + name + '\nPhone: ' + (phone || '—') + '\nEmail: ' + (email || '—') + (note ? '\n\nNote: ' + note : '') + '\n';
+    var mailLink = document.createElement('a');
+    mailLink.href = 'mailto:info@tibox.ca?subject=' + encodeURIComponent('Contact exchange — ' + name) + '&body=' + encodeURIComponent(body);
+    document.body.appendChild(mailLink); mailLink.click(); mailLink.remove();
+  });
+})();
+</script>
+</body>
+</html>
