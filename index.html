@@ -172,6 +172,8 @@
   @media print{ .actions,.save,.share,.seg,.exchange-btn,.toast{display:none!important} body{background:#fff} }
   @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 
+  .logo-tile{display:inline-flex;background:#fff;border-radius:12px;padding:7px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+  .logo-tile img{height:42px;width:auto;max-width:200px;object-fit:contain;display:block}
   .co-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1}
   .co-tabs button{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#DCE8F5;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer}
   .co-tabs button[aria-selected="true"]{background:#fff;color:#0A2540;border-color:#fff}
@@ -190,7 +192,7 @@
     </div>
 
     <div class="wallet-top">
-      <div class="brand" id="brandWord">Ti<span>BOX</span><small id="brandSmall">FREIGHT &amp; CARGO TRANSPORT</small></div>
+      <div class="brand"><span class="logo-tile"><img id="brandLogo" src="assets/logo-tibox.png" alt="Tibox Inc. logo"></span><small id="brandSmall">FREIGHT &amp; CARGO TRANSPORT</small></div>
       <div class="chip"><i></i> DIGITAL CARD</div>
     </div>
 
@@ -316,7 +318,7 @@
 
 <script>
 (function(){
-  var COMPANIES = {"tibox": {"slug": "tibox", "brandHtml": "Ti<span>BOX</span>", "brandSmall": "FREIGHT & CARGO TRANSPORT", "title": "CEO", "org": "Tibox Inc.", "orgShort": "Tibox", "chip2": "Your Load. Our Promise.", "tel": "+16477244006", "telDisplay": "+1 (647) 724-4006", "email": "info@tibox.ca", "site": "https://tibox.ca", "siteDisplay": "tibox.ca", "vcard": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Tibox Inc.\r\nTITLE:CEO\r\nTEL;TYPE=CELL,VOICE:+16477244006\r\nEMAIL;TYPE=WORK:info@tibox.ca\r\nURL:https://tibox.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:CEO, Tibox Inc. \u2014 GTA freight and cargo transport\r\nEND:VCARD", "qrContact": "assets/qr-contact-tibox.png", "qrWebsite": "assets/qr-website-tibox.png", "showBcin": false}, "arish": {"slug": "arish", "brandHtml": "ARISH", "brandSmall": "DESIGN & INNOVATION IN CONSTRUCTION", "title": "Construction Manager & BCIN Designer", "org": "Arish Inc.", "orgShort": "Arish", "chip2": "BCIN \u2014 All Six Categories", "tel": "+14375247700", "telDisplay": "+1 (437) 524-7700", "email": "info@arish.ca", "site": "https://arish.ca", "siteDisplay": "arish.ca", "vcard": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Arish Inc.\r\nTITLE:Construction Manager & BCIN Designer\r\nTEL;TYPE=CELL,VOICE:+14375247700\r\nEMAIL;TYPE=WORK:info@arish.ca\r\nURL:https://arish.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:Construction Manager & BCIN Designer, Arish Inc. \u2014 Registered Building Designer (BCIN), qualified in all six Ontario Building Code categories: General Legal, Small Buildings, Large Buildings, Complex Buildings, Building Services and HVAC House\r\nEND:VCARD", "qrContact": "assets/qr-contact-arish.png", "qrWebsite": "assets/qr-website-arish.png", "showBcin": true}};
+  var COMPANIES = {"tibox": {"slug": "tibox", "brandHtml": "Ti<span>BOX</span>", "brandSmall": "FREIGHT & CARGO TRANSPORT", "title": "CEO", "org": "Tibox Inc.", "orgShort": "Tibox", "chip2": "Your Load. Our Promise.", "tel": "+16477244006", "telDisplay": "+1 (647) 724-4006", "email": "info@tibox.ca", "site": "https://tibox.ca", "siteDisplay": "tibox.ca", "vcard": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Tibox Inc.\r\nTITLE:CEO\r\nTEL;TYPE=CELL,VOICE:+16477244006\r\nEMAIL;TYPE=WORK:info@tibox.ca\r\nURL:https://tibox.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:CEO, Tibox Inc. \u2014 GTA freight and cargo transport\r\nEND:VCARD", "logo": "assets/logo-tibox.png", "qrContact": "assets/qr-contact-tibox.png", "qrWebsite": "assets/qr-website-tibox.png", "showBcin": false}, "arish": {"slug": "arish", "brandHtml": "ARISH", "brandSmall": "DESIGN & INNOVATION IN CONSTRUCTION", "title": "Construction Manager & BCIN Designer", "org": "Arish Inc.", "orgShort": "Arish", "chip2": "BCIN \u2014 All Six Categories", "tel": "+14375247700", "telDisplay": "+1 (437) 524-7700", "email": "info@arish.ca", "site": "https://arish.ca", "siteDisplay": "arish.ca", "vcard": "BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Arish Inc.\r\nTITLE:Construction Manager & BCIN Designer\r\nTEL;TYPE=CELL,VOICE:+14375247700\r\nEMAIL;TYPE=WORK:info@arish.ca\r\nURL:https://arish.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:Construction Manager & BCIN Designer, Arish Inc. \u2014 Registered Building Designer (BCIN), qualified in all six Ontario Building Code categories: General Legal, Small Buildings, Large Buildings, Complex Buildings, Building Services and HVAC House\r\nEND:VCARD", "logo": "assets/logo-arish.png", "qrContact": "assets/qr-contact-arish.png", "qrWebsite": "assets/qr-website-arish.png", "showBcin": true}};
   var ORDER = ["tibox", "arish"];
   var FIRST = "Poorya";
   var active = ORDER[0];
@@ -351,7 +353,8 @@
     document.querySelectorAll('[data-co]').forEach(function(b){
       b.setAttribute('aria-selected', b.getAttribute('data-co') === slug ? 'true' : 'false');
     });
-    document.getElementById('brandWord').innerHTML = c.brandHtml + '<small>' + c.brandSmall + '</small>';
+    var bl = document.getElementById('brandLogo'); bl.src = c.logo; bl.alt = c.org + ' logo';
+    document.getElementById('brandSmall').textContent = c.brandSmall;
     document.getElementById('roleTitle').textContent = c.title;
     document.getElementById('roleOrg').textContent = c.org;
     document.getElementById('chip2').textContent = c.chip2;
