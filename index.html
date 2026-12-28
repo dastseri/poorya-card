@@ -172,8 +172,8 @@
   @media print{ .actions,.save,.share,.seg,.exchange-btn,.toast{display:none!important} body{background:#fff} }
   @media (prefers-reduced-motion: reduce){ *{transition:none!important} }
 
-  .logo-tile{display:inline-flex;background:#fff;border-radius:12px;padding:7px 12px;box-shadow:0 4px 14px rgba(0,0,0,.18)}
-  .logo-tile img{height:42px;width:auto;max-width:200px;object-fit:contain;display:block}
+  .avatar.logo-avatar{background:#fff;padding:9px}
+  .avatar.logo-avatar img{width:100%;height:100%;object-fit:contain;display:block}
   .co-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;position:relative;z-index:1}
   .co-tabs button{appearance:none;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#DCE8F5;font:inherit;font-size:13px;font-weight:700;padding:9px 16px;border-radius:999px;cursor:pointer}
   .co-tabs button[aria-selected="true"]{background:#fff;color:#0A2540;border-color:#fff}
@@ -192,12 +192,12 @@
     </div>
 
     <div class="wallet-top">
-      <div class="brand"><span class="logo-tile"><img id="brandLogo" src="assets/logo-tibox-v2.png" alt="Tibox Inc. logo"></span><small id="brandSmall">FREIGHT &amp; CARGO TRANSPORT</small></div>
+      <div class="brand"><small id="brandSmall">FREIGHT &amp; CARGO TRANSPORT</small></div>
       <div class="chip"><i></i> DIGITAL CARD</div>
     </div>
 
     <div class="person">
-      <div class="avatar" aria-hidden="true">PR</div>
+      <div class="avatar logo-avatar"><img id="brandLogo" src="assets/logo-tibox-v2.png" alt="Tibox Inc. logo"></div>
       <div>
         <h1>Poorya <span>Rahmati</span></h1>
         <p class="role"><b id="roleTitle">CEO</b><br><span id="roleOrg">Tibox Inc.</span></p>
