@@ -108,6 +108,9 @@
   @media(prefers-color-scheme:dark){ .share{border-color:#E2E8F0} }
   .share:active{transform:scale(.99)}
   .share svg{width:21px;height:21px}
+  .creds-sub { font-size: 13px; color: var(--ink2); margin: 0 0 10px; }
+  .cats { display: flex; flex-wrap: wrap; gap: 6px; }
+  .cats span { font-size: 11.5px; font-weight: 600; padding: 5px 10px; border-radius: 999px; background: rgba(127,140,160,.14); border: 1px solid rgba(127,140,160,.35); }
   .save-sub{text-align:center;color:var(--ink2);font-size:12.5px;margin:9px 6px 0;line-height:1.5}
   section.card{
     background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
@@ -195,7 +198,7 @@
 
     <div class="loc">
       <span><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" style="vertical-align:-1px;margin-right:4px"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Greater Toronto Area, Canada</span>
-      <span>Registered Building Designer (BCIN)</span>
+      <span>BCIN Designer — All Six Categories</span>
     </div>
 
     <div class="wallet-qr-row">
@@ -218,6 +221,19 @@
       Website
     </a>
   </nav>
+
+  <section class="card creds">
+    <h2>Licensed under the Ontario Building Code (BCIN)</h2>
+    <p class="creds-sub">Qualified in all six categories:</p>
+    <div class="cats">
+      <span>General Legal</span>
+      <span>Small Buildings</span>
+      <span>Large Buildings</span>
+      <span>Complex Buildings</span>
+      <span>Building Services</span>
+      <span>HVAC — House</span>
+    </div>
+  </section>
 
   <button class="save" id="saveBtn" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
@@ -293,7 +309,7 @@
 
 <script>
 (function(){
-  var VCARD = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Tibox Inc.\r\nTITLE:CEO\r\nTEL;TYPE=CELL,VOICE:+16477244006\r\nEMAIL;TYPE=WORK:info@tibox.ca\r\nURL:https://tibox.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:CEO, Tibox Inc. — CEO of Tibox Inc. and a Registered Building Designer (BCIN) who has passed all six Ontario Building Code categories\r\nEND:VCARD'.replace(/\n/g, '\r\n');
+  var VCARD = 'BEGIN:VCARD\r\nVERSION:3.0\r\nN:Rahmati;Poorya;;;\r\nFN:Poorya Rahmati\r\nORG:Tibox Inc.\r\nTITLE:CEO\r\nTEL;TYPE=CELL,VOICE:+16477244006\r\nEMAIL;TYPE=WORK:info@tibox.ca\r\nURL:https://tibox.ca\r\nADR;TYPE=WORK:;;Greater Toronto Area;Ontario;;Canada\r\nNOTE:CEO, Tibox Inc. — CEO of Tibox Inc. Registered Building Designer (BCIN), qualified in all six Ontario Building Code categories: General Legal, Small Buildings, Large Buildings, Complex Buildings, Building Services and HVAC House\r\nEND:VCARD'.replace(/\n/g, '\r\n');
 
   var TARGETS = {
     contact:  { src: 'assets/qr-contact.png', alt: 'QR code — scan to save Poorya Rahmati\u2019s contact', caption: '<strong>Contact QR</strong> — scanning it offers to save Poorya\u2019s contact directly.' },
